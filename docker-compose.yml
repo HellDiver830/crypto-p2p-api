@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    container_name: crypto_p2p_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crypto
+      POSTGRES_PASSWORD: crypto
+      POSTGRES_DB: crypto_p2p
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: crypto_p2p_api
+    restart: unless-stopped
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      # если захочешь — можно использовать эту переменную в config.py
+      POSTGRES_DSN: "postgresql+asyncpg://crypto:crypto@db:5432/crypto_p2p"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+volumes:
+  db_data:
