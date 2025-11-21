@@ -1,4 +1,4 @@
-# Crypto P2P API (до P2P включительно)
+# Crypto P2P API
 
 Запуск локально:
 
